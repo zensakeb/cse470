@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matir Bank - Modern Multi-Bank Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="theme-color" content="#21808d">
+</head>
+<body>
+    <!-- Navigation Header (Hidden by default, shown when logged in) -->
+    <nav class="navbar" id="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <h2 class="m-0">🏦 Matir Bank</h2>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('dashboard')" class="nav-link">Dashboard</a>
+                <a href="#" onclick="showPage('accounts')" class="nav-link">My Accounts</a>
+                <a href="#" onclick="showPage('transactions')" class="nav-link">Transactions</a>
+                <a href="#" onclick="showPage('transfer')" class="nav-link">Transfer</a>
+                <a href="#" onclick="showPage('tools')" class="nav-link">Financial Tools</a>
+                <a href="#" onclick="showPage('notifications')" class="nav-link">
+                    Notifications <span id="notificationBadge" class="notification-badge hidden">0</span>
+                </a>
+                <a href="#" onclick="showPage('profile')" class="nav-link">Profile</a>
+                <button class="btn btn--secondary btn--sm" onclick="logout()">Logout</button>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Modern Landing Page -->
+    <div id="landing" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-background"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Welcome to <span class="gradient-text">Matir Bank</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        The most secure and intuitive way to manage all your bank accounts in one place
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2.5M+</div>
+                            <div class="stat-label">Transactions</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-label">Banks Supported</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">45</div>
+                            <div class="stat-label">Countries</div>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg cta-button" onclick="openLoginModal()">
+                            Login to Dashboard
+                        </button>
+                        <button class="btn btn--outline btn--lg cta-button" onclick="openRegisterModal()">
+                            Create Free Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose Matir Bank?</h2>
+                    <p>Experience the future of banking with our cutting-edge platform</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏦</div>
+                        <h3>Multi-Bank Integration</h3>
+                        <p>Connect accounts from 150+ banks worldwide in one secure platform</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Bank-Grade Security</h3>
+                        <p>256-bit encryption and multi-factor authentication protect your data</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Advanced Analytics</h3>
+                        <p>Get insights into spending patterns and financial health with interactive charts</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile Responsive</h3>
+                        <p>Access your accounts anywhere with our responsive web platform</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Real-Time Sync</h3>
+                        <p>All transactions and balances update in real-time across all devices</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Global Support</h3>
+                        <p>Multi-currency support for international banking needs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Trusted by Thousands</h2>
+                    <p>See what our customers have to say</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Matir Bank revolutionized how I manage my business accounts across multiple banks. The unified dashboard saves me hours every week."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👩‍💼</div>
+                            <div class="author-info">
+                                <div class="author-name">Sarah Johnson</div>
+                                <div class="author-role">Small Business Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"The multi-bank integration is seamless. My clients love having all their accounts in one secure, professional platform."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👨‍💼</div>
+                            <div class="author-info">
+                                <div class="author-name">Michael Chen</div>
+                                <div class="author-role">Financial Advisor</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Managing multiple client payments across different banks used to be a nightmare. Matir Bank made it simple and efficient."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👩‍🎨</div>
+                            <div class="author-info">
+                                <div class="author-name">Emily Rodriguez</div>
+                                <div class="author-role">Freelance Designer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="trust-section">
+            <div class="container">
+                <div class="trust-content">
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <div class="badge-icon">🛡️</div>
+                            <div class="badge-text">
+                                <h4>Bank-Level Security</h4>
+                                <p>SOC 2 Type II Certified</p>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="badge-icon">🔐</div>
+                            <div class="badge-text">
+                                <h4>256-bit Encryption</h4>
+                                <p>All data encrypted in transit</p>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="badge-icon">✅</div>
+                            <div class="badge-text">
+                                <h4>Zero Security Incidents</h4>
+                                <p>Perfect track record since 2020</p>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <div class="badge-icon">🏅</div>
+                            <div class="badge-text">
+                                <h4>Award Winning</h4>
+                                <p>Best FinTech Platform 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>🏦 Matir Bank</h3>
+                        <p>Your trusted partner for multi-bank account management</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#" onclick="openLoginModal()">Login</a></li>
+                            <li><a href="#" onclick="openRegisterModal()">Sign Up</a></li>
+                            <li><a href="#" target="_blank">Security</a></li>
+                            <li><a href="#" target="_blank">Privacy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Help Center</a></li>
+                            <li><a href="#" target="_blank">Contact Us</a></li>
+                            <li><a href="#" target="_blank">API Docs</a></li>
+                            <li><a href="#" target="_blank">System Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Newsletter</h4>
+                        <p>Stay updated with our latest features</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Enter your email" class="newsletter-input">
+                            <button class="btn btn--primary btn--sm">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Matir Bank. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Welcome back! 👋</h1>
+                    <p class="text-secondary" id="welcomeMessage">Here's your financial overview</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn--primary" onclick="showPage('transfer')">Quick Transfer</button>
+                    <button class="btn btn--outline" onclick="showPage('linkAccount')">Link Account</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="summary-cards">
+                    <div class="card summary-card">
+                        <div class="card__body">
+                            <div class="summary-icon">💰</div>
+                            <div class="summary-info">
+                                <h3>Total Balance</h3>
+                                <div class="balance-amount" id="totalBalance">$0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="card__body">
+                            <div class="summary-icon">🏦</div>
+                            <div class="summary-info">
+                                <h3>Active Accounts</h3>
+                                <div class="count-amount" id="accountCount">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card summary-card">
+                        <div class="card__body">
+                            <div class="summary-icon">📊</div>
+                            <div class="summary-info">
+                                <h3>This Month</h3>
+                                <div class="count-amount" id="monthlyTransactions">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Tools Section -->
+                <div class="tools-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="flex items-center justify-between mb-16">
+                                <h3>📈 Financial Tools</h3>
+                                <button class="btn btn--outline btn--sm" onclick="showPage('tools')">View All</button>
+                            </div>
+                            <div class="tools-grid" id="dashboardTools"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-accounts-section">
+                    <div class="chart-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Balance Distribution</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="balanceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accounts-overview">
+                        <div class="card">
+                            <div class="card__body">
+                                <div class="flex items-center justify-between mb-16">
+                                    <h3>Account Overview</h3>
+                                    <button class="btn btn--primary btn--sm" onclick="showPage('linkAccount')">Add Account</button>
+                                </div>
+                                <div id="accountsGrid" class="accounts-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="flex items-center justify-between mb-16">
+                                <h3>Recent Transactions</h3>
+                                <button class="btn btn--outline btn--sm" onclick="showPage('transactions')">View All</button>
+                            </div>
+                            <div id="recentTransactions" class="transactions-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Tools Page -->
+    <div id="tools" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Financial Tools & Calculators</h1>
+                <p class="text-secondary">Powerful tools to help you make informed financial decisions</p>
+            </div>
+            
+            <div class="tools-categories">
+                <button class="btn btn--secondary filter-btn active" data-category="all">All Tools</button>
+                <button class="btn btn--secondary filter-btn" data-category="loans">Loans</button>
+                <button class="btn btn--secondary filter-btn" data-category="investments">Investments</button>
+                <button class="btn btn--secondary filter-btn" data-category="currency">Currency</button>
+                <button class="btn btn--secondary filter-btn" data-category="savings">Savings</button>
+            </div>
+
+            <div class="tools-grid" id="allToolsGrid"></div>
+
+            <!-- Calculator Modals -->
+            <div id="calculatorResults" class="calculator-results hidden">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Calculation Results</h3>
+                        <div id="calculatorOutput"></div>
+                        <button class="btn btn--secondary" onclick="closeCalculator()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Accounts Page -->
+    <div id="accounts" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>My Accounts</h1>
+                <div class="account-actions">
+                    <button class="btn btn--primary" onclick="showPage('linkAccount')">Link New Account</button>
+                    <button class="btn btn--outline" onclick="refreshAccounts()">🔄 Refresh</button>
+                </div>
+            </div>
+            <div id="allAccountsGrid" class="accounts-grid"></div>
+        </div>
+    </div>
+
+    <!-- Link Account Page -->
+    <div id="linkAccount" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Link New Account</h1>
+                <p class="text-secondary">Add a new bank account to your portfolio</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="linkAccountForm" class="card">
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Bank Name</label>
+                            <select class="form-control" id="bankSelect" required>
+                                <option value="">Select Bank</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Holder Name</label>
+                            <input type="text" class="form-control" id="accountHolderName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Number</label>
+                            <input type="text" class="form-control" id="accountNumber" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Type</label>
+                            <select class="form-control" id="accountType" required>
+                                <option value="">Select Account Type</option>
+                                <option value="savings">Savings Account</option>
+                                <option value="current">Current Account</option>
+                                <option value="business">Business Account</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Initial Balance</label>
+                            <input type="number" step="0.01" class="form-control" id="initialBalance" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Link Account</button>
+                            <button type="button" class="btn btn--secondary" onclick="showPage('accounts')">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Page -->
+    <div id="transactions" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Transactions</h1>
+                <div class="transaction-actions">
+                    <button class="btn btn--outline btn--sm" onclick="exportTransactions('pdf')">📄 Export PDF</button>
+                    <button class="btn btn--outline btn--sm" onclick="exportTransactions('csv')">📊 Export CSV</button>
+                </div>
+            </div>
+            
+            <div class="filters-card card">
+                <div class="card__body">
+                    <div class="filters-grid">
+                        <div class="form-group">
+                            <label class="form-label">Date Range</label>
+                            <div class="date-range">
+                                <input type="date" class="form-control" id="dateFrom">
+                                <input type="date" class="form-control" id="dateTo">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Bank</label>
+                            <select class="form-control" id="bankFilter">
+                                <option value="">All Banks</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Transaction Type</label>
+                            <select class="form-control" id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="credit">Credit</option>
+                                <option value="debit">Debit</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Search</label>
+                            <input type="text" class="form-control" id="searchTransaction" placeholder="Search transactions...">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn btn--primary btn--sm" onclick="applyFilters()">Apply Filters</button>
+                        <button class="btn btn--secondary btn--sm" onclick="clearFilters()">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <div id="transactionsList" class="transactions-table"></div>
+                    <div id="transactionsPagination" class="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Page -->
+    <div id="transfer" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Fund Transfer</h1>
+                <p class="text-secondary">Transfer funds between accounts securely</p>
+            </div>
+            
+            <div class="transfer-options">
+                <div class="card transfer-option-card" onclick="selectTransferType('own')">
+                    <div class="card__body">
+                        <div class="transfer-option-icon">🔄</div>
+                        <h3>Between My Accounts</h3>
+                        <p>Transfer funds between your linked accounts</p>
+                    </div>
+                </div>
+                
+                <div class="card transfer-option-card" onclick="selectTransferType('third-party')">
+                    <div class="card__body">
+                        <div class="transfer-option-icon">💸</div>
+                        <h3>To Third Party</h3>
+                        <p>Transfer to external beneficiaries</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="transferForm" class="card hidden">
+                <div class="card__body">
+                    <div id="ownAccountTransfer" class="transfer-form">
+                        <div class="form-group">
+                            <label class="form-label">From Account</label>
+                            <select class="form-control" id="fromAccount" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">To Account</label>
+                            <select class="form-control" id="toAccount" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="thirdPartyTransfer" class="transfer-form hidden">
+                        <div class="form-group">
+                            <label class="form-label">From Account</label>
+                            <select class="form-control" id="fromAccountThirdParty" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Beneficiary Name</label>
+                            <input type="text" class="form-control" id="beneficiaryName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Beneficiary Bank</label>
+                            <select class="form-control" id="beneficiaryBank" required>
+                                <option value="">Select Bank</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Beneficiary Account Number</label>
+                            <input type="text" class="form-control" id="beneficiaryAccount" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Amount</label>
+                        <input type="number" step="0.01" class="form-control" id="transferAmount" required>
+                        <small class="available-balance">Available: $0.00</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description (Optional)</label>
+                        <input type="text" class="form-control" id="transferDescription" placeholder="Enter transfer description">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Review Transfer</button>
+                        <button type="button" class="btn btn--secondary" onclick="resetTransferForm()">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Page -->
+    <div id="notifications" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Notifications</h1>
+                <button class="btn btn--outline btn--sm" onclick="markAllAsRead()">Mark All as Read</button>
+            </div>
+            
+            <div class="notification-filters">
+                <button class="btn btn--secondary filter-btn active" data-filter="all">All</button>
+                <button class="btn btn--secondary filter-btn" data-filter="unread">Unread</button>
+                <button class="btn btn--secondary filter-btn" data-filter="low_balance">Low Balance</button>
+                <button class="btn btn--secondary filter-btn" data-filter="transfer_success">Transfers</button>
+            </div>
+            
+            <div id="notificationsList" class="notifications-list"></div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Profile Settings</h1>
+                <p class="text-secondary">Manage your account information and security</p>
+            </div>
+            
+            <div class="profile-sections">
+                <form id="profileForm" class="card">
+                    <div class="card__body">
+                        <h3>Personal Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="profileName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="profileEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="profilePhone" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Update Profile</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <form id="passwordForm" class="card">
+                    <div class="card__body">
+                        <h3>Security Settings</h3>
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Change Password</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('loginModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                    
+                    <div class="social-login">
+                        <div class="divider">
+                            <span>or continue with</span>
+                        </div>
+                        <div class="social-buttons">
+                            <button type="button" class="btn btn--outline social-btn">📘 Facebook</button>
+                            <button type="button" class="btn btn--outline social-btn">🔍 Google</button>
+                        </div>
+                    </div>
+                    
+                    <p class="modal-switch">
+                        Don't have an account? 
+                        <a href="#" onclick="closeModal('loginModal'); openRegisterModal()">Create one here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('registerModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Your Account</h2>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="registerPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                        <small class="form-help">Minimum 8 characters, including letters and numbers</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="registerConfirmPassword" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                    
+                    <div class="social-login">
+                        <div class="divider">
+                            <span>or sign up with</span>
+                        </div>
+                        <div class="social-buttons">
+                            <button type="button" class="btn btn--outline social-btn">📘 Facebook</button>
+                            <button type="button" class="btn btn--outline social-btn">🔍 Google</button>
+                        </div>
+                    </div>
+                    
+                    <p class="modal-switch">
+                        Already have an account? 
+                        <a href="#" onclick="closeModal('registerModal'); openLoginModal()">Sign in here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transfer Confirmation Modal -->
+    <div id="transferConfirmModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('transferConfirmModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Transfer</h2>
+                <button class="modal-close" onclick="closeModal('transferConfirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="transferSummary" class="transfer-summary"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary" onclick="confirmTransfer()">Confirm Transfer</button>
+                <button class="btn btn--secondary" onclick="closeModal('transferConfirmModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Detail Modal -->
+    <div id="transactionDetailModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('transactionDetailModal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Transaction Details</h2>
+                <button class="modal-close" onclick="closeModal('transactionDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="transactionDetailContent" class="transaction-detail"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" onclick="printTransaction()">🖨️ Print</button>
+                <button class="btn btn--secondary" onclick="closeModal('transactionDetailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Loading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
